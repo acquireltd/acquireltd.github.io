@@ -56,15 +56,36 @@
         radial-gradient(circle at top right, rgba(70, 130, 180, 0.06), transparent 24%),
         linear-gradient(180deg, #f6fafc 0%, #eef4f8 100%);
       color: var(--text);
+      overflow-x: hidden;
     }
 
+    img { max-width: 100%; display: block; }
     .section-padding { padding: 100px 0; }
 
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .navbar {
-      background: rgba(11, 20, 29, 0.76);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 20, 29, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+      padding: 0.9rem 0;
+    }
+
+    .navbar.scrolled {
+      background: rgba(8, 16, 24, 0.92);
+      box-shadow: 0 20px 40px rgba(4, 12, 18, 0.22);
+      padding: 0.65rem 0;
     }
 
     .navbar-brand {
@@ -73,18 +94,37 @@
       color: #fff !important;
     }
 
-    .brand-badge {
-      width: 42px;
-      height: 42px;
+    .brand-logo-wrap {
+      width: 48px;
+      height: 48px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 800;
-      box-shadow: 0 10px 30px rgba(70, 130, 180, 0.32);
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 10px 30px rgba(70, 130, 180, 0.22);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .brand-name {
+      line-height: 1.05;
+    }
+
+    .brand-name small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.03em;
     }
 
     .nav-link {
@@ -93,9 +133,25 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0.7rem;
+      right: 0.7rem;
+      bottom: 0.2rem;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
     }
 
     .nav-link:hover { color: #fff !important; }
+    .nav-link:hover::after { transform: scaleX(1); }
 
     .btn-brand {
       border: none;
@@ -140,18 +196,58 @@
         radial-gradient(circle at 65% 78%, rgba(220,232,242,0.12), transparent 28%),
         linear-gradient(135deg, #0a1219 0%, #122130 52%, #183246 100%);
       color: #fff;
+      isolation: isolate;
     }
 
-    .hero::after {
+    .hero-orb,
+    .hero-grid,
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-orb::before,
+    .hero-orb::after {
       content: "";
       position: absolute;
-      inset: auto auto -80px 50%;
-      width: 680px;
-      height: 680px;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: 0.55;
+    }
+
+    .hero-orb::before {
+      width: 360px;
+      height: 360px;
+      top: 10%;
+      left: -80px;
+      background: radial-gradient(circle, rgba(153,183,209,0.22), transparent 62%);
+    }
+
+    .hero-orb::after {
+      width: 420px;
+      height: 420px;
+      right: -120px;
+      bottom: 2%;
+      background: radial-gradient(circle, rgba(70,130,180,0.18), transparent 62%);
+    }
+
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 36%, transparent 90%);
+      opacity: 0.28;
+    }
+
+    .hero-glow {
+      inset: auto auto -100px 50%;
+      width: 720px;
+      height: 720px;
       transform: translateX(-50%);
-      background: radial-gradient(circle, rgba(255,255,255,0.07), transparent 65%);
-      pointer-events: none;
-      filter: blur(10px);
+      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 65%);
+      filter: blur(12px);
     }
 
     .eyebrow {
@@ -165,15 +261,17 @@
       font-size: 0.86rem;
       font-weight: 700;
       letter-spacing: 0.02em;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
     }
 
     .hero h1 {
-      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-size: clamp(2.5rem, 6vw, 4.35rem);
       line-height: 0.98;
-      font-weight: 900;
-      letter-spacing: -0.05em;
+      font-weight: 800;
+      letter-spacing: -0.04em;
       margin-top: 1rem;
       margin-bottom: 1.2rem;
+      max-width: 12ch;
     }
 
     .hero .lead {
@@ -191,7 +289,19 @@
       box-shadow: var(--shadow-xl);
     }
 
-    .hero-panel { padding: 1.5rem; }
+    .hero-panel {
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      pointer-events: none;
+    }
 
     .mini-stat {
       border-radius: 20px;
@@ -199,6 +309,18 @@
       background: rgba(255,255,255,0.05);
       border: 1px solid rgba(255,255,255,0.1);
       height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-stat::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -45% auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 65%);
     }
 
     .mini-stat small { color: rgba(255,255,255,0.67); }
@@ -212,6 +334,7 @@
       background: rgba(255,255,255,0.1);
       border: 1px solid rgba(255,255,255,0.12);
       font-weight: 600;
+      box-shadow: 0 14px 28px rgba(6, 15, 23, 0.18);
     }
 
     .section-title {
@@ -243,12 +366,13 @@
     .service-card,
     .team-card,
     .trust-card,
-    .contact-card {
+    .contact-card,
+    .logo-card {
       background: rgba(255,255,255,0.92);
       border: 1px solid rgba(19, 32, 44, 0.06);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
-      transition: 0.3s ease;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
       height: 100%;
     }
 
@@ -256,16 +380,28 @@
     .service-card:hover,
     .team-card:hover,
     .trust-card:hover,
-    .contact-card:hover {
-      transform: translateY(-6px);
+    .contact-card:hover,
+    .logo-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 60px rgba(12, 28, 43, 0.14);
+      border-color: rgba(70,130,180,0.16);
+    }
+
+    .contact-card {
+      color: black;
     }
 
     .feature-card,
     .service-card,
     .trust-card,
-    .contact-card { padding: 1.6rem; }
+    .contact-card,
+    .logo-card { padding: 1.6rem; }
 
-    .team-card { overflow: hidden; }
+    .team-card {
+      overflow: hidden;
+      position: relative;
+    }
+
     .team-card-body { padding: 1.5rem; }
 
     .icon-box {
@@ -285,13 +421,15 @@
     .service-card h5,
     .feature-card h5,
     .trust-card h5,
-    .team-card h5 { font-weight: 800; letter-spacing: -0.02em; }
+    .team-card h5,
+    .logo-card h5 { font-weight: 800; letter-spacing: -0.02em; }
 
     .service-card p,
     .feature-card p,
     .trust-card p,
     .team-card p,
-    .contact-card p { color: var(--muted); margin-bottom: 0; }
+    .contact-card p,
+    .logo-card p { color: var(--muted) !important; margin-bottom: 0; }
 
     .about-panel {
       background: linear-gradient(180deg, #ffffff 0%, #f1f6fa 100%);
@@ -299,6 +437,20 @@
       padding: 2rem;
       border: 1px solid rgba(19,32,44,0.06);
       box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-panel::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -110px;
+      top: -110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(153,183,209,0.18), transparent 68%);
+      pointer-events: none;
     }
 
     .metric {
@@ -310,6 +462,12 @@
       text-align: center;
       height: 100%;
       backdrop-filter: blur(8px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .metric:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 50px rgba(12, 28, 43, 0.13);
     }
 
     .metric .metric-icon {
@@ -340,27 +498,83 @@
         radial-gradient(circle at 90% 80%, rgba(153,183,209,0.1), transparent 24%),
         linear-gradient(135deg, #0b151e 0%, #142332 100%);
       color: #fff;
+      overflow: hidden;
+    }
+
+    .dark-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
+      opacity: 0.38;
+      pointer-events: none;
     }
 
     .dark-section .section-kicker { color: #a9c3d9; }
     .dark-section .section-text { color: rgba(255,255,255,0.74); }
 
-    .dark-section .trust-card {
+    .dark-section .trust-card,
+    .dark-section .logo-card {
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.09);
       box-shadow: none;
+      backdrop-filter: blur(8px);
     }
 
-    .dark-section .trust-card p { color: rgba(255,255,255,0.72); }
+    .dark-section .trust-card p,
+    .dark-section .logo-card p { color: rgba(255,255,255,0.72) !important; }
+
     .dark-section .icon-box {
       background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(169,195,217,0.14));
       color: #c8d9e8;
     }
 
+    .client-logo {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(0) contrast(1.02);
+    }
+
+    .client-logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
     .team-top {
-      background: linear-gradient(135deg, #355f85, #6b96bc);
       min-height: 120px;
       position: relative;
+      overflow: hidden;
+    }
+
+    .team-top::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 10%, rgba(255,255,255,0.28), transparent 30%);
+    }
+
+    .team-top.leader-1 {
+      background: linear-gradient(135deg, #355f85, #6b96bc);
+    }
+
+    .team-top.leader-2 {
+      background: linear-gradient(135deg, #2f6f68, #6fb0a7);
+    }
+
+    .team-top.leader-3 {
+      background: linear-gradient(135deg, #7a4e8a, #b287c1);
+    }
+
+    .team-top.leader-4 {
+      background: linear-gradient(135deg, #8a5a3b, #d09a72);
     }
 
     .avatar-badge {
@@ -406,7 +620,24 @@
       position: relative;
     }
 
+    .cta-box::before {
+      content: "";
+      position: absolute;
+      inset: auto -80px -120px auto;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
     .cta-box p { color: rgba(255,255,255,0.76); }
+    .cta-box2 p { color: black !important; }
+
+    .contact-link {
+      color: inherit;
+      text-decoration: none;
+    }
 
     .footer {
       background: #081018;
@@ -423,30 +654,71 @@
       gap: 0.4rem;
     }
 
+    [data-parallax] {
+      will-change: transform;
+      transform: translate3d(0,0,0);
+    }
+
     @media (max-width: 991.98px) {
       .hero { padding-top: 130px; }
       .section-padding { padding: 82px 0; }
       .hero-panel { margin-top: 2rem; }
+      .hero h1 { max-width: 100%; }
     }
 
     @media (max-width: 575.98px) {
       .hero h1 { font-size: 2.6rem; }
       .cta-box { padding: 2rem; }
-      .brand-badge {
-        width: 38px;
-        height: 38px;
+      .brand-logo-wrap {
+        width: 40px;
+        height: 40px;
         border-radius: 12px;
+      }
+      .brand-name strong {
+        font-size: 0.95rem;
+      }
+      .brand-name small {
+        font-size: 0.62rem;
+      }
+      .client-logo {
+        height: 56px;
+      }
+      .client-logo-row {
+        gap: 0.9rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal,
+      .metric,
+      .feature-card,
+      .service-card,
+      .team-card,
+      .trust-card,
+      .contact-card,
+      .logo-card,
+      .btn-brand,
+      .btn-outline-light-soft,
+      [data-parallax] {
+        transition: none !important;
+        transform: none !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="siteNav">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-        <span class="brand-badge"><i class="bi bi-buildings"></i></span>
-        <span>ABC Ltd.</span>
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home" aria-label="ABC Ltd. home">
+        <span class="brand-logo-wrap">
+          <img src="abc.png" alt="ABC Ltd. logo">
+        </span>
+        <span class="brand-name">
+          <strong>Acquire and Build Confidence Ltd.</strong>
+          <small>Research, Consulting & Project Management</small>
+        </span>
       </a>
 
       <button
@@ -454,6 +726,9 @@
         type="button"
         data-bs-toggle="collapse"
         data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
       >
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -462,43 +737,42 @@
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
           <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-info-circle"></i> About</a></li>
           <li class="nav-item"><a class="nav-link" href="#services"><i class="bi bi-grid"></i> Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#clients"><i class="bi bi-award"></i> Clients</a></li>
           <li class="nav-item"><a class="nav-link" href="#why-us"><i class="bi bi-patch-check"></i> Why Us</a></li>
           <li class="nav-item"><a class="nav-link" href="#leadership"><i class="bi bi-people"></i> Leadership</a></li>
           <li class="nav-item ms-lg-3">
-            <a class="btn btn-brand" href="#contact"><i class="bi bi-send"></i> Let’s Talk</a>
+            <a class="btn btn-brand" href="#contact"><i class="bi bi-send"></i> Contact Us</a>
           </li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <section class="hero">
-    <div class="container">
+  <section class="hero" id="home">
+    <div class="hero-orb" data-parallax data-speed="0.06"></div>
+    <div class="hero-grid" data-parallax data-speed="0.025"></div>
+    <div class="hero-glow" data-parallax data-speed="0.04"></div>
+
+    <div class="container position-relative">
       <div class="row align-items-center g-5">
         <div class="col-lg-7">
-          <div class="eyebrow">
+          <div class="eyebrow reveal">
             <i class="bi bi-stars"></i>
             Research • Consulting • Training • Project Management
           </div>
 
-          <h1>Building confidence through research, ideas, and action.</h1>
+          <h1 class="reveal">Building confidence with research, strategy and action.</h1>
 
-          <p class="lead mb-4">
-            Acquire and Build Confidence Limited is a multidisciplinary firm based in Dhaka,
-            helping institutions move from evidence to execution through research, consulting,
-            capacity building, and project leadership.
+          <p class="lead mb-4 reveal">
+            Acquire and Build Confidence Limited (ABC Ltd.) is a multidisciplinary firm, delivering research, consulting, training, and project management services.
           </p>
 
-          <div class="d-flex flex-wrap gap-3 mb-4">
+          <div class="d-flex flex-wrap gap-3 mb-4 reveal">
             <a href="#services" class="btn btn-brand btn-lg"><i class="bi bi-compass"></i> Explore Services</a>
-            <a href="#about" class="btn btn-outline-light-soft btn-lg"><i class="bi bi-file-earmark-text"></i> See Company Profile</a>
+            <a href="#contact" class="btn btn-outline-light-soft btn-lg"><i class="bi bi-envelope"></i> Get in Touch</a>
           </div>
 
-          <div class="d-flex flex-wrap gap-3">
-            <div class="floating-badge">
-              <i class="bi bi-geo-alt-fill"></i>
-              Uttara, Dhaka, Bangladesh
-            </div>
+          <div class="d-flex flex-wrap gap-3 reveal">
             <div class="floating-badge">
               <i class="bi bi-water"></i>
               Together we work. Together we explore.
@@ -507,7 +781,7 @@
         </div>
 
         <div class="col-lg-5">
-          <div class="glass-card hero-panel">
+          <div class="glass-card hero-panel reveal" data-parallax data-speed="0.05">
             <div class="row g-3">
               <div class="col-12">
                 <div class="mini-stat">
@@ -518,30 +792,41 @@
               <div class="col-sm-6">
                 <div class="mini-stat">
                   <div class="fw-bold fs-5"><i class="bi bi-shield-check me-2"></i>2024</div>
-                  <small>Registered as ABC Ltd.</small>
+                  <small>Repositioned as ABC Ltd.</small>
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="mini-stat">
                   <div class="fw-bold fs-5"><i class="bi bi-diagram-3 me-2"></i>Multi-sector</div>
-                  <small>Social sciences, environment, innovation, development</small>
+                  <small>Policy, development, research, environment, and innovation</small>
                 </div>
               </div>
               <div class="col-12">
                 <div class="mini-stat">
                   <div class="fw-bold fs-5 mb-2"><i class="bi bi-briefcase me-2"></i>Built for institutions that need both insight and implementation</div>
                   <small>
-                    Public sector, private sector, academic institutions, development partners,
-                    and collaborative research initiatives.
+                    ABC Ltd. supports organizations that need trusted analysis, capable delivery,
+                    and practical coordination from concept to completion.
                   </small>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="logo-card text-center">
+                  <div class="client-logo-row">
+                    <img src="unesco.png" alt="UNESCO logo" class="client-logo">
+                    <img src="bncu.png" alt="Bangladesh National Commission for UNESCO logo" class="client-logo">
+                    <img src="moonworks.svg" alt="Moonworks logo" class="client-logo">
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
       </div>
 
-      <div class="row g-4 mt-5">
+      <div class="row g-4 mt-5 reveal">
         <div class="col-md-4">
           <div class="metric">
             <div class="metric-icon"><i class="bi bi-search-heart"></i></div>
@@ -553,7 +838,7 @@
           <div class="metric">
             <div class="metric-icon"><i class="bi bi-easel2"></i></div>
             <h3>Training</h3>
-            <p class="mb-0 text-secondary">Capacity building, workshops, seminars, and skill development</p>
+            <p class="mb-0 text-secondary">Capacity building, workshops, seminars, and institutional learning</p>
           </div>
         </div>
         <div class="col-md-4">
@@ -570,66 +855,66 @@
   <section class="section-padding" id="about">
     <div class="container">
       <div class="row align-items-center g-5">
-        <div class="col-lg-6">
+        <div class="col-lg-6 reveal">
           <div class="section-kicker"><i class="bi bi-info-square"></i> About the company</div>
-          <h2 class="section-title">A modern consulting identity built on serious public-sector and research depth.</h2>
+          <h2 class="section-title">A modern consulting identity rooted in research depth and public-sector experience.</h2>
           <p class="section-text mb-3">
-            ABC Ltd. positions itself at the intersection of research excellence, implementation capability,
-            and social impact. The company works across social sciences, innovation, environmental studies,
-            economic development, training, and project systems.
+            ABC Ltd. works at the intersection of research excellence, implementation capability,
+            and social impact. The company brings together experience in social sciences, economic
+            development, environmental studies, innovation, capacity building, and project systems.
           </p>
           <p class="section-text mb-4">
-            Instead of looking like a long institutional brochure, this website presents the company as a
-            premium consulting brand: focused, confident, and easy to trust.
+            From study design to field execution, institutional training to strategic support,
+            ABC Ltd. helps clients move from ideas and evidence to informed action.
           </p>
 
           <div class="row g-3">
             <div class="col-sm-6">
-              <div class="feature-card">
+              <div class="feature-card h-100">
                 <div class="icon-box"><i class="bi bi-bullseye"></i></div>
                 <h5>Vision</h5>
-                <p>To be a leading body of knowledge in social sciences.</p>
+                <p>To be a leading body of knowledge in social sciences and applied institutional research.</p>
               </div>
             </div>
             <div class="col-sm-6">
-              <div class="feature-card">
+              <div class="feature-card h-100">
                 <div class="icon-box"><i class="bi bi-rocket-takeoff"></i></div>
                 <h5>Mission</h5>
-                <p>Keep pace with knowledge, science, technology, and explore the unexplored.</p>
+                <p>To keep pace with knowledge, science, and technology while exploring the unexplored.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="col-lg-6">
+        <div class="col-lg-6 reveal" data-parallax data-speed="0.025">
           <div class="about-panel">
             <div class="row g-4">
               <div class="col-sm-6">
-                <div class="service-card">
+                <div class="service-card h-100">
                   <div class="icon-box"><i class="bi bi-buildings"></i></div>
                   <h5>Institutional Focus</h5>
                   <p>Public sector, private sector, universities, think tanks, and development organizations.</p>
                 </div>
               </div>
               <div class="col-sm-6">
-                <div class="service-card">
+                <div class="service-card h-100">
                   <div class="icon-box"><i class="bi bi-diagram-3"></i></div>
                   <h5>Collaborative Model</h5>
-                  <p>Designed for joint projects, academic discourse, and research partnerships.</p>
+                  <p>Structured for joint projects, research partnerships, technical support, and knowledge exchange.</p>
                 </div>
               </div>
               <div class="col-sm-6">
-                <div class="service-card">
+                <div class="service-card h-100">
                   <div class="icon-box"><i class="bi bi-clipboard-data"></i></div>
                   <h5>Applied Research</h5>
-                  <p>From feasibility studies and surveys to impact assessments and evaluations.</p>
+                  <p>From feasibility studies and surveys to monitoring systems, impact assessments, and evaluation.</p>
                 </div>
               </div>
               <div class="col-sm-6">
-                <div class="service-card">
+                <div class="service-card h-100">
                   <div class="icon-box"><i class="bi bi-mortarboard"></i></div>
                   <h5>Human Capacity</h5>
-                  <p>Training and skill development with a practical implementation lens.</p>
+                  <p>Training and professional development designed with a practical implementation lens.</p>
                 </div>
               </div>
             </div>
@@ -642,52 +927,52 @@
 
   <section class="section-padding pt-0" id="services">
     <div class="container">
-      <div class="text-center mb-5">
+      <div class="text-center mb-5 reveal">
         <div class="section-kicker"><i class="bi bi-grid-1x2"></i> Core services</div>
-        <h2 class="section-title">What ABC Ltd. should showcase on a slick modern website</h2>
+        <h2 class="section-title">Integrated services for research, institutional support, and delivery</h2>
         <p class="section-text mx-auto">
-          These are the strongest service lines from the profile, simplified into a cleaner
-          consulting-style offer that feels modern and premium.
+          ABC Ltd. provides a focused service portfolio built to support evidence generation,
+          capacity development, and effective project implementation.
         </p>
       </div>
 
       <div class="row g-4">
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 reveal">
           <div class="service-card">
             <div class="icon-box"><i class="bi bi-search"></i></div>
             <h5>Research & Consultancy</h5>
             <p>
-              In-depth studies, proposals, sector analysis, policy support, and decision-grade insights.
+              In-depth studies, technical reports, proposals, sector analysis, policy support, and decision-grade insights.
             </p>
           </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 reveal">
           <div class="service-card">
             <div class="icon-box"><i class="bi bi-bar-chart-line"></i></div>
             <h5>Feasibility & Evaluation</h5>
             <p>
-              Baselines, feasibility studies, impact assessment, monitoring frameworks, and evaluation design.
+              Baseline studies, feasibility assessments, monitoring systems, impact evaluation, and review frameworks.
             </p>
           </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 reveal">
           <div class="service-card">
             <div class="icon-box"><i class="bi bi-people"></i></div>
             <h5>Training & Development</h5>
             <p>
-              Workshops, seminars, symposiums, and skill development programs for institutions and youth.
+              Workshops, seminars, symposiums, and tailored learning programs for institutions, professionals, and youth.
             </p>
           </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 reveal">
           <div class="service-card">
             <div class="icon-box"><i class="bi bi-kanban"></i></div>
             <h5>Project Management</h5>
             <p>
-              Planning, implementation support, coordination, reporting, and delivery across sectors.
+              Planning, implementation support, stakeholder coordination, reporting, and delivery management across sectors.
             </p>
           </div>
         </div>
@@ -696,18 +981,18 @@
   </section>
 
   <section class="section-padding dark-section" id="why-us">
-    <div class="container">
-      <div class="text-center mb-5">
+    <div class="container position-relative">
+      <div class="text-center mb-5 reveal">
         <div class="section-kicker"><i class="bi bi-patch-check"></i> Why choose us</div>
-        <h2 class="section-title">Credibility that comes from both scholarship and real-world administration</h2>
+        <h2 class="section-title">Credibility shaped by scholarship, administration, and practical delivery</h2>
         <p class="section-text mx-auto">
-          The company profile is strongest when it emphasizes cross-sector depth, leadership experience,
-          and the ability to convert research into practical outcomes.
+          ABC Ltd. combines multidisciplinary insight with institutional understanding to help clients
+          move from research to results with clarity and confidence.
         </p>
       </div>
 
       <div class="row g-4">
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 reveal">
           <div class="trust-card p-4 h-100 rounded-4">
             <div class="icon-box"><i class="bi bi-globe-central-south-asia"></i></div>
             <h5>Context-aware expertise</h5>
@@ -715,7 +1000,7 @@
           </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 reveal">
           <div class="trust-card p-4 h-100 rounded-4">
             <div class="icon-box"><i class="bi bi-layers"></i></div>
             <h5>Multidisciplinary capability</h5>
@@ -723,19 +1008,19 @@
           </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 reveal">
           <div class="trust-card p-4 h-100 rounded-4">
             <div class="icon-box"><i class="bi bi-briefcase"></i></div>
-            <h5>Public and private sector relevance</h5>
-            <p>Research and project systems for government, academia, and organizational partners.</p>
+            <h5>Institutional relevance</h5>
+            <p>Services tailored for government agencies, academia, development partners, and organizations.</p>
           </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 reveal">
           <div class="trust-card p-4 h-100 rounded-4">
             <div class="icon-box"><i class="bi bi-lightbulb"></i></div>
             <h5>Insight to implementation</h5>
-            <p>Not just reports — strategy, training, coordination, and execution support too.</p>
+            <p>Not just reports—strategy, coordination, training, and execution support too.</p>
           </div>
         </div>
       </div>
@@ -744,75 +1029,71 @@
 
   <section class="section-padding" id="leadership">
     <div class="container">
-      <div class="text-center mb-5">
+      <div class="text-center mb-5 reveal">
         <div class="section-kicker"><i class="bi bi-people-fill"></i> Leadership</div>
-        <h2 class="section-title">Experienced leadership gives the brand immediate authority</h2>
+        <h2 class="section-title">Experienced leadership with administrative, academic, and research depth</h2>
         <p class="section-text mx-auto">
-          The leadership section works best when it is concise, premium-looking, and focused on expertise,
-          not long biographies.
+          ABC Ltd.’s leadership reflects decades of experience across economics, public administration,
+          environment, finance, project oversight, and higher education.
         </p>
       </div>
 
       <div class="row g-4">
-        <div class="col-md-6 col-xl-3">
-          <div class="team-card">
-            <div class="team-top">
-              <div class="avatar-badge">MH</div>
+        <div class="col-md-6 col-xl-3 reveal">
+          <div class="team-card h-100">
+            <div class="team-top leader-1">
             </div>
             <div class="team-card-body">
-              <span class="role">Chairman</span>
+              <span class="role">Founder & Chairman</span>
               <h5>Md. Mahmudul Hassan, PhD</h5>
               <p>
-                Development administration, economics, poverty studies, research methodology,
-                project management, and consulting.
+                Economist and former senior bureaucrat with 32 years of experience. Former Chairman of BJMC,
+                National Consultant for Health Economics, and Deputy Secretary General of the Bangladesh National Commission for UNESCO.
               </p>
             </div>
           </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
-          <div class="team-card">
-            <div class="team-top">
-              <div class="avatar-badge">SA</div>
+        <div class="col-md-6 col-xl-3 reveal">
+          <div class="team-card h-100">
+            <div class="team-top leader-2">
             </div>
             <div class="team-card-body">
               <span class="role">Managing Director</span>
               <h5>Dr. Shah Alam</h5>
               <p>
-                Public-sector leadership, agricultural sciences, research systems,
-                consulting, and project direction.
+                Public-sector leader and environment specialist with senior administrative experience,
+                including service as Wing Chief at the Ministry of Commerce.
               </p>
             </div>
           </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
-          <div class="team-card">
-            <div class="team-top">
-              <div class="avatar-badge">SM</div>
+        <div class="col-md-6 col-xl-3 reveal">
+          <div class="team-card h-100">
+            <div class="team-top leader-3">
             </div>
             <div class="team-card-body">
               <span class="role">Director, Research & Accounts</span>
               <h5>Salma Mahmud</h5>
               <p>
-                Economics, data analysis, impact assessment, project administration,
-                and institutional systems.
+                Management specialist and former senior bureaucrat with 32 years of experience, including roles as Director General of IMED,
+                Director of Finance for the National Nutrition Program, and Wing Chief at the Ministry of Public Administration.
               </p>
             </div>
           </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
-          <div class="team-card">
-            <div class="team-top">
-              <div class="avatar-badge">MH</div>
+        <div class="col-md-6 col-xl-3 reveal">
+          <div class="team-card h-100">
+            <div class="team-top leader-4">
             </div>
             <div class="team-card-body">
               <span class="role">Director, Project</span>
               <h5>Dr. Md. Mahadi Hasan</h5>
               <p>
-                Finance, research methodology, digital transformation,
-                socio-economic development, and advanced analysis.
+                Academic and management professional serving as Head of the Department of Business Administration at
+                the University of Information Technology & Sciences (UITS).
               </p>
             </div>
           </div>
@@ -823,14 +1104,14 @@
 
   <section class="section-padding pt-0" id="contact">
     <div class="container">
-      <div class="cta-box">
+      <div class="cta-box reveal">
         <div class="row align-items-center g-4">
           <div class="col-lg-8">
             <div class="section-kicker text-white-50"><i class="bi bi-chat-square-text"></i> Let’s work together</div>
             <h2 class="section-title mb-3">Need a research, evaluation, training, or project partner?</h2>
             <p class="mb-0">
-              This section can later connect to a real contact form, email, phone number,
-              client logos, and case studies once the final company data is ready.
+              ABC Ltd. is ready to support institutions with research design, technical consulting,
+              training delivery, and end-to-end project coordination.
             </p>
           </div>
           <div class="col-lg-4">
@@ -838,16 +1119,16 @@
               <div class="col-12">
                 <div class="contact-card p-4">
                   <h6 class="fw-bold mb-2"><i class="bi bi-geo-alt me-2"></i>Office</h6>
-                  <p class="mb-0">
+                  <p class="cta-box2 mb-0">
                     House No. 56, Road No. 16, Sector 14,<br>
-                    Uttara, Dhaka 1230
+                    Uttara, Dhaka 1230, Bangladesh
                   </p>
                 </div>
               </div>
               <div class="col-12">
                 <div class="contact-card p-4">
-                  <h6 class="fw-bold mb-2"><i class="bi bi-envelope-paper me-2"></i>Quick action</h6>
-                  <a href="mailto:info@abcltd.com" class="btn btn-brand w-100"><i class="bi bi-send-check me-2"></i>Email ABC Ltd.</a>
+                  <h6 class="fw-bold mb-2"><i class="bi bi-envelope-paper me-2"></i>Email</h6>
+                  <a href="mailto:acquirebuildconf@gmail.com" class="btn btn-brand w-100"><i class="bi bi-send-check me-2"></i>acquirebuildconf@gmail.com</a>
                 </div>
               </div>
             </div>
@@ -860,9 +1141,10 @@
   <footer class="footer">
     <div class="container d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3">
       <div><i class="bi bi-c-circle me-2"></i>© 2026 ABC Ltd. All rights reserved.</div>
-      <div class="d-flex gap-3">
+      <div class="d-flex gap-3 flex-wrap justify-content-center">
         <a href="#about"><i class="bi bi-info-circle"></i> About</a>
         <a href="#services"><i class="bi bi-grid"></i> Services</a>
+        <a href="#clients"><i class="bi bi-award"></i> Clients</a>
         <a href="#leadership"><i class="bi bi-people"></i> Leadership</a>
         <a href="#contact"><i class="bi bi-chat-left-text"></i> Contact</a>
       </div>
@@ -870,5 +1152,47 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const nav = document.getElementById('siteNav');
+    const revealEls = document.querySelectorAll('.reveal');
+    const parallaxEls = document.querySelectorAll('[data-parallax]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const updateNav = () => {
+      if (window.scrollY > 24) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    };
+
+    updateNav();
+    window.addEventListener('scroll', updateNav, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach((el) => observer.observe(el));
+
+    if (!prefersReducedMotion) {
+      const parallaxTick = () => {
+        const scrollY = window.scrollY;
+        parallaxEls.forEach((el) => {
+          const speed = parseFloat(el.dataset.speed || '0.03');
+          const y = scrollY * speed;
+          el.style.transform = `translate3d(0, ${y}px, 0)`;
+        });
+      };
+
+      parallaxTick();
+      window.addEventListener('scroll', parallaxTick, { passive: true });
+    }
+  </script>
 </body>
 </html>
