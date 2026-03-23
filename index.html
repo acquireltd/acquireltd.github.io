@@ -9,19 +9,14 @@
     content="Acquire and Build Confidence Limited (ABC Ltd.) is a multidisciplinary research, consulting, training, and project management firm based in Dhaka, Bangladesh."
   />
 
-  <!-- Bootstrap 5 -->
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
     rel="stylesheet"
   />
-
-  <!-- Bootstrap Icons -->
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
   />
-
-  <!-- Google Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -31,44 +26,42 @@
 
   <style>
     :root {
-      --bg: #09111f;
-      --bg-soft: #0f1a2f;
+      --bg: #0e1b26;
+      --bg-soft: #162735;
+      --bg-deep: #0b141d;
       --card: rgba(255, 255, 255, 0.08);
       --card-2: #ffffff;
-      --text: #101828;
-      --muted: #667085;
+      --text: #13202c;
+      --muted: #5f7283;
       --line: rgba(255, 255, 255, 0.12);
-      --brand: #3b82f6;
-      --brand-2: #7c3aed;
-      --brand-3: #06b6d4;
-      --light-bg: #f5f7fb;
-      --shadow-xl: 0 30px 80px rgba(15, 23, 42, 0.18);
-      --shadow-md: 0 16px 40px rgba(15, 23, 42, 0.1);
+      --brand: steelblue;
+      --brand-2: #5d88af;
+      --brand-3: #99b7d1;
+      --accent-soft: #dce8f2;
+      --light-bg: #f3f7fa;
+      --surface: #edf4f8;
+      --shadow-xl: 0 30px 80px rgba(12, 28, 43, 0.16);
+      --shadow-md: 0 16px 40px rgba(12, 28, 43, 0.1);
       --radius-xl: 28px;
       --radius-lg: 22px;
       --radius-md: 18px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Inter", sans-serif;
-      background: var(--light-bg);
+      background:
+        radial-gradient(circle at top right, rgba(70, 130, 180, 0.06), transparent 24%),
+        linear-gradient(180deg, #f6fafc 0%, #eef4f8 100%);
       color: var(--text);
     }
 
-    .section-padding {
-      padding: 100px 0;
-    }
+    .section-padding { padding: 100px 0; }
 
     .navbar {
-      background: rgba(9, 17, 31, 0.72);
+      background: rgba(11, 20, 29, 0.76);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -91,23 +84,24 @@
       color: #fff;
       font-size: 0.95rem;
       font-weight: 800;
-      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 10px 30px rgba(70, 130, 180, 0.32);
     }
 
     .nav-link {
-      color: rgba(255,255,255,0.8) !important;
+      color: rgba(255,255,255,0.78) !important;
       font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
-    .nav-link:hover {
-      color: #fff !important;
-    }
+    .nav-link:hover { color: #fff !important; }
 
     .btn-brand {
       border: none;
       color: #fff;
       background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      box-shadow: 0 14px 30px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 14px 30px rgba(70, 130, 180, 0.28);
       border-radius: 999px;
       padding: 0.9rem 1.3rem;
       font-weight: 700;
@@ -117,20 +111,21 @@
     .btn-brand:hover {
       transform: translateY(-2px);
       color: #fff;
+      box-shadow: 0 18px 34px rgba(70, 130, 180, 0.32);
     }
 
     .btn-outline-light-soft {
       border-radius: 999px;
       padding: 0.9rem 1.3rem;
-      border: 1px solid rgba(255,255,255,0.24);
+      border: 1px solid rgba(255,255,255,0.2);
       color: #fff;
-      background: rgba(255,255,255,0.03);
+      background: rgba(255,255,255,0.04);
       font-weight: 600;
       transition: 0.3s ease;
     }
 
     .btn-outline-light-soft:hover {
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.09);
       color: #fff;
       transform: translateY(-2px);
     }
@@ -140,10 +135,10 @@
       overflow: hidden;
       padding: 160px 0 110px;
       background:
-        radial-gradient(circle at 15% 20%, rgba(59,130,246,0.24), transparent 30%),
-        radial-gradient(circle at 80% 25%, rgba(124,58,237,0.25), transparent 28%),
-        radial-gradient(circle at 60% 80%, rgba(6,182,212,0.18), transparent 30%),
-        linear-gradient(135deg, #08101d 0%, #0d1830 50%, #121f3d 100%);
+        radial-gradient(circle at 14% 18%, rgba(70,130,180,0.2), transparent 28%),
+        radial-gradient(circle at 82% 20%, rgba(153,183,209,0.18), transparent 26%),
+        radial-gradient(circle at 65% 78%, rgba(220,232,242,0.12), transparent 28%),
+        linear-gradient(135deg, #0a1219 0%, #122130 52%, #183246 100%);
       color: #fff;
     }
 
@@ -154,7 +149,7 @@
       width: 680px;
       height: 680px;
       transform: translateX(-50%);
-      background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 65%);
+      background: radial-gradient(circle, rgba(255,255,255,0.07), transparent 65%);
       pointer-events: none;
       filter: blur(10px);
     }
@@ -196,9 +191,7 @@
       box-shadow: var(--shadow-xl);
     }
 
-    .hero-panel {
-      padding: 1.5rem;
-    }
+    .hero-panel { padding: 1.5rem; }
 
     .mini-stat {
       border-radius: 20px;
@@ -208,9 +201,7 @@
       height: 100%;
     }
 
-    .mini-stat small {
-      color: rgba(255,255,255,0.65);
-    }
+    .mini-stat small { color: rgba(255,255,255,0.67); }
 
     .floating-badge {
       display: inline-flex;
@@ -238,6 +229,9 @@
       font-size: 0.82rem;
       font-weight: 800;
       margin-bottom: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .section-text {
@@ -250,8 +244,8 @@
     .team-card,
     .trust-card,
     .contact-card {
-      background: #fff;
-      border: 1px solid rgba(16, 24, 40, 0.06);
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(19, 32, 44, 0.06);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
       transition: 0.3s ease;
@@ -269,17 +263,10 @@
     .feature-card,
     .service-card,
     .trust-card,
-    .contact-card {
-      padding: 1.6rem;
-    }
+    .contact-card { padding: 1.6rem; }
 
-    .team-card {
-      overflow: hidden;
-    }
-
-    .team-card-body {
-      padding: 1.5rem;
-    }
+    .team-card { overflow: hidden; }
+    .team-card-body { padding: 1.5rem; }
 
     .icon-box {
       width: 58px;
@@ -288,45 +275,54 @@
       align-items: center;
       justify-content: center;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(124,58,237,0.12));
+      background: linear-gradient(135deg, rgba(70,130,180,0.12), rgba(153,183,209,0.2));
       color: var(--brand);
       font-size: 1.5rem;
       margin-bottom: 1rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
     }
 
     .service-card h5,
     .feature-card h5,
     .trust-card h5,
-    .team-card h5 {
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
+    .team-card h5 { font-weight: 800; letter-spacing: -0.02em; }
 
     .service-card p,
     .feature-card p,
     .trust-card p,
     .team-card p,
-    .contact-card p {
-      color: var(--muted);
-      margin-bottom: 0;
-    }
+    .contact-card p { color: var(--muted); margin-bottom: 0; }
 
     .about-panel {
-      background: linear-gradient(180deg, #ffffff 0%, #f4f7fc 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #f1f6fa 100%);
       border-radius: var(--radius-xl);
       padding: 2rem;
-      border: 1px solid rgba(16,24,40,0.06);
+      border: 1px solid rgba(19,32,44,0.06);
       box-shadow: var(--shadow-md);
     }
 
     .metric {
       padding: 1.3rem;
       border-radius: 20px;
-      background: #fff;
-      border: 1px solid rgba(16,24,40,0.06);
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(19,32,44,0.06);
       box-shadow: var(--shadow-md);
       text-align: center;
       height: 100%;
+      backdrop-filter: blur(8px);
+    }
+
+    .metric .metric-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(70,130,180,0.14), rgba(153,183,209,0.24));
+      color: var(--brand);
+      font-size: 1.2rem;
+      margin-bottom: 0.85rem;
     }
 
     .metric h3 {
@@ -334,27 +330,20 @@
       font-weight: 900;
       margin-bottom: 0.35rem;
       letter-spacing: -0.04em;
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--brand);
     }
 
     .dark-section {
       position: relative;
       background:
-        radial-gradient(circle at 10% 20%, rgba(59,130,246,0.14), transparent 24%),
-        radial-gradient(circle at 90% 80%, rgba(124,58,237,0.16), transparent 24%),
-        linear-gradient(135deg, #0a1120 0%, #0d1730 100%);
+        radial-gradient(circle at 10% 20%, rgba(70,130,180,0.12), transparent 24%),
+        radial-gradient(circle at 90% 80%, rgba(153,183,209,0.1), transparent 24%),
+        linear-gradient(135deg, #0b151e 0%, #142332 100%);
       color: #fff;
     }
 
-    .dark-section .section-kicker {
-      color: #8ec5ff;
-    }
-
-    .dark-section .section-text {
-      color: rgba(255,255,255,0.7);
-    }
+    .dark-section .section-kicker { color: #a9c3d9; }
+    .dark-section .section-text { color: rgba(255,255,255,0.74); }
 
     .dark-section .trust-card {
       background: rgba(255,255,255,0.06);
@@ -362,12 +351,14 @@
       box-shadow: none;
     }
 
-    .dark-section .trust-card p {
-      color: rgba(255,255,255,0.7);
+    .dark-section .trust-card p { color: rgba(255,255,255,0.72); }
+    .dark-section .icon-box {
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(169,195,217,0.14));
+      color: #c8d9e8;
     }
 
     .team-top {
-      background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+      background: linear-gradient(135deg, #355f85, #6b96bc);
       min-height: 120px;
       position: relative;
     }
@@ -377,28 +368,26 @@
       height: 76px;
       border-radius: 22px;
       background: #fff;
-      color: #111827;
+      color: #183246;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 1.3rem;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.16);
       position: absolute;
       left: 1.4rem;
       bottom: -38px;
     }
 
-    .team-card-body {
-      padding-top: 3rem;
-    }
+    .team-card-body { padding-top: 3rem; }
 
     .role {
       display: inline-block;
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--brand);
-      background: rgba(59,130,246,0.08);
+      background: rgba(70,130,180,0.1);
       border-radius: 999px;
       padding: 0.45rem 0.75rem;
       margin-bottom: 0.85rem;
@@ -406,9 +395,9 @@
 
     .cta-box {
       background:
-        radial-gradient(circle at 15% 20%, rgba(59,130,246,0.20), transparent 25%),
-        radial-gradient(circle at 80% 80%, rgba(124,58,237,0.20), transparent 25%),
-        linear-gradient(135deg, #0e172a 0%, #16233f 100%);
+        radial-gradient(circle at 15% 20%, rgba(70,130,180,0.18), transparent 25%),
+        radial-gradient(circle at 80% 80%, rgba(153,183,209,0.12), transparent 25%),
+        linear-gradient(135deg, #101b25 0%, #1a2d3d 100%);
       border-radius: 32px;
       padding: 3rem;
       color: #fff;
@@ -417,12 +406,10 @@
       position: relative;
     }
 
-    .cta-box p {
-      color: rgba(255,255,255,0.75);
-    }
+    .cta-box p { color: rgba(255,255,255,0.76); }
 
     .footer {
-      background: #08101d;
+      background: #081018;
       color: rgba(255,255,255,0.75);
       padding: 2rem 0;
       border-top: 1px solid rgba(255,255,255,0.08);
@@ -431,31 +418,20 @@
     .footer a {
       color: rgba(255,255,255,0.85);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
 
     @media (max-width: 991.98px) {
-      .hero {
-        padding-top: 130px;
-      }
-
-      .section-padding {
-        padding: 82px 0;
-      }
-
-      .hero-panel {
-        margin-top: 2rem;
-      }
+      .hero { padding-top: 130px; }
+      .section-padding { padding: 82px 0; }
+      .hero-panel { margin-top: 2rem; }
     }
 
     @media (max-width: 575.98px) {
-      .hero h1 {
-        font-size: 2.6rem;
-      }
-
-      .cta-box {
-        padding: 2rem;
-      }
-
+      .hero h1 { font-size: 2.6rem; }
+      .cta-box { padding: 2rem; }
       .brand-badge {
         width: 38px;
         height: 38px;
@@ -466,11 +442,10 @@
 </head>
 <body>
 
-  <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-        <span class="brand-badge">ABC</span>
+        <span class="brand-badge"><i class="bi bi-buildings"></i></span>
         <span>ABC Ltd.</span>
       </a>
 
@@ -485,19 +460,18 @@
 
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#why-us">Why Us</a></li>
-          <li class="nav-item"><a class="nav-link" href="#leadership">Leadership</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-info-circle"></i> About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services"><i class="bi bi-grid"></i> Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#why-us"><i class="bi bi-patch-check"></i> Why Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#leadership"><i class="bi bi-people"></i> Leadership</a></li>
           <li class="nav-item ms-lg-3">
-            <a class="btn btn-brand" href="#contact">Let’s Talk</a>
+            <a class="btn btn-brand" href="#contact"><i class="bi bi-send"></i> Let’s Talk</a>
           </li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="container">
       <div class="row align-items-center g-5">
@@ -516,8 +490,8 @@
           </p>
 
           <div class="d-flex flex-wrap gap-3 mb-4">
-            <a href="#services" class="btn btn-brand btn-lg">Explore Services</a>
-            <a href="#about" class="btn btn-outline-light-soft btn-lg">See Company Profile</a>
+            <a href="#services" class="btn btn-brand btn-lg"><i class="bi bi-compass"></i> Explore Services</a>
+            <a href="#about" class="btn btn-outline-light-soft btn-lg"><i class="bi bi-file-earmark-text"></i> See Company Profile</a>
           </div>
 
           <div class="d-flex flex-wrap gap-3">
@@ -526,7 +500,7 @@
               Uttara, Dhaka, Bangladesh
             </div>
             <div class="floating-badge">
-              <i class="bi bi-lightning-charge-fill"></i>
+              <i class="bi bi-water"></i>
               Together we work. Together we explore.
             </div>
           </div>
@@ -537,25 +511,25 @@
             <div class="row g-3">
               <div class="col-12">
                 <div class="mini-stat">
-                  <div class="fw-bold fs-5">2015</div>
+                  <div class="fw-bold fs-5"><i class="bi bi-calendar4-week me-2"></i>2015</div>
                   <small>Founded originally as Re-think Study Group</small>
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="mini-stat">
-                  <div class="fw-bold fs-5">2024</div>
+                  <div class="fw-bold fs-5"><i class="bi bi-shield-check me-2"></i>2024</div>
                   <small>Registered as ABC Ltd.</small>
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="mini-stat">
-                  <div class="fw-bold fs-5">Multi-sector</div>
+                  <div class="fw-bold fs-5"><i class="bi bi-diagram-3 me-2"></i>Multi-sector</div>
                   <small>Social sciences, environment, innovation, development</small>
                 </div>
               </div>
               <div class="col-12">
                 <div class="mini-stat">
-                  <div class="fw-bold fs-5 mb-2">Built for institutions that need both insight and implementation</div>
+                  <div class="fw-bold fs-5 mb-2"><i class="bi bi-briefcase me-2"></i>Built for institutions that need both insight and implementation</div>
                   <small>
                     Public sector, private sector, academic institutions, development partners,
                     and collaborative research initiatives.
@@ -567,22 +541,24 @@
         </div>
       </div>
 
-      <!-- Metrics -->
       <div class="row g-4 mt-5">
         <div class="col-md-4">
           <div class="metric">
+            <div class="metric-icon"><i class="bi bi-search-heart"></i></div>
             <h3>Research</h3>
             <p class="mb-0 text-secondary">Evidence-based studies, surveys, analysis, and evaluation</p>
           </div>
         </div>
         <div class="col-md-4">
           <div class="metric">
+            <div class="metric-icon"><i class="bi bi-easel2"></i></div>
             <h3>Training</h3>
             <p class="mb-0 text-secondary">Capacity building, workshops, seminars, and skill development</p>
           </div>
         </div>
         <div class="col-md-4">
           <div class="metric">
+            <div class="metric-icon"><i class="bi bi-kanban"></i></div>
             <h3>Execution</h3>
             <p class="mb-0 text-secondary">Project management support from planning to delivery</p>
           </div>
@@ -591,12 +567,11 @@
     </div>
   </section>
 
-  <!-- About -->
   <section class="section-padding" id="about">
     <div class="container">
       <div class="row align-items-center g-5">
         <div class="col-lg-6">
-          <div class="section-kicker">About the company</div>
+          <div class="section-kicker"><i class="bi bi-info-square"></i> About the company</div>
           <h2 class="section-title">A modern consulting identity built on serious public-sector and research depth.</h2>
           <p class="section-text mb-3">
             ABC Ltd. positions itself at the intersection of research excellence, implementation capability,
@@ -665,11 +640,10 @@
     </div>
   </section>
 
-  <!-- Services -->
   <section class="section-padding pt-0" id="services">
     <div class="container">
       <div class="text-center mb-5">
-        <div class="section-kicker">Core services</div>
+        <div class="section-kicker"><i class="bi bi-grid-1x2"></i> Core services</div>
         <h2 class="section-title">What ABC Ltd. should showcase on a slick modern website</h2>
         <p class="section-text mx-auto">
           These are the strongest service lines from the profile, simplified into a cleaner
@@ -721,11 +695,10 @@
     </div>
   </section>
 
-  <!-- Why us -->
   <section class="section-padding dark-section" id="why-us">
     <div class="container">
       <div class="text-center mb-5">
-        <div class="section-kicker">Why choose us</div>
+        <div class="section-kicker"><i class="bi bi-patch-check"></i> Why choose us</div>
         <h2 class="section-title">Credibility that comes from both scholarship and real-world administration</h2>
         <p class="section-text mx-auto">
           The company profile is strongest when it emphasizes cross-sector depth, leadership experience,
@@ -769,11 +742,10 @@
     </div>
   </section>
 
-  <!-- Leadership -->
   <section class="section-padding" id="leadership">
     <div class="container">
       <div class="text-center mb-5">
-        <div class="section-kicker">Leadership</div>
+        <div class="section-kicker"><i class="bi bi-people-fill"></i> Leadership</div>
         <h2 class="section-title">Experienced leadership gives the brand immediate authority</h2>
         <p class="section-text mx-auto">
           The leadership section works best when it is concise, premium-looking, and focused on expertise,
@@ -849,13 +821,12 @@
     </div>
   </section>
 
-  <!-- CTA / Contact -->
   <section class="section-padding pt-0" id="contact">
     <div class="container">
       <div class="cta-box">
         <div class="row align-items-center g-4">
           <div class="col-lg-8">
-            <div class="section-kicker text-white-50">Let’s work together</div>
+            <div class="section-kicker text-white-50"><i class="bi bi-chat-square-text"></i> Let’s work together</div>
             <h2 class="section-title mb-3">Need a research, evaluation, training, or project partner?</h2>
             <p class="mb-0">
               This section can later connect to a real contact form, email, phone number,
@@ -866,7 +837,7 @@
             <div class="row g-3">
               <div class="col-12">
                 <div class="contact-card p-4">
-                  <h6 class="fw-bold mb-2">Office</h6>
+                  <h6 class="fw-bold mb-2"><i class="bi bi-geo-alt me-2"></i>Office</h6>
                   <p class="mb-0">
                     House No. 56, Road No. 16, Sector 14,<br>
                     Uttara, Dhaka 1230
@@ -875,8 +846,8 @@
               </div>
               <div class="col-12">
                 <div class="contact-card p-4">
-                  <h6 class="fw-bold mb-2">Quick action</h6>
-                  <a href="mailto:info@abcltd.com" class="btn btn-brand w-100">Email ABC Ltd.</a>
+                  <h6 class="fw-bold mb-2"><i class="bi bi-envelope-paper me-2"></i>Quick action</h6>
+                  <a href="mailto:info@abcltd.com" class="btn btn-brand w-100"><i class="bi bi-send-check me-2"></i>Email ABC Ltd.</a>
                 </div>
               </div>
             </div>
@@ -886,20 +857,18 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3">
-      <div>© 2026 ABC Ltd. All rights reserved.</div>
+      <div><i class="bi bi-c-circle me-2"></i>© 2026 ABC Ltd. All rights reserved.</div>
       <div class="d-flex gap-3">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#contact">Contact</a>
+        <a href="#about"><i class="bi bi-info-circle"></i> About</a>
+        <a href="#services"><i class="bi bi-grid"></i> Services</a>
+        <a href="#leadership"><i class="bi bi-people"></i> Leadership</a>
+        <a href="#contact"><i class="bi bi-chat-left-text"></i> Contact</a>
       </div>
     </div>
   </footer>
 
-  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
